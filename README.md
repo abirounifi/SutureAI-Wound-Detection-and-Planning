@@ -1,2 +1,586 @@
-# SutureAI-Wound-Detection-and-Planning
-Détection automatique de plaies et calcul des points de suture par Deep Learning. Comparaison de 7 modèles (Encodeur-Décodeur, CNN, GRU, LSTM, Transformer...), meilleur F1 : 83,2 %. Données synthétiques, projet de démonstration.
+# 🩺 SutureAI: Deep Learning-Based Wound Detection and Suture Planning
+
+### Automated Wound Detection, Deep Learning Model Comparison, and Computer-Assisted Suture Point Planning
+
+SutureAI is a biomedical engineering project that explores the use of Deep Learning and Computer Vision for automatic wound detection and the generation of proposed suture points.
+
+The project combines the comparison of seven neural network architectures with image processing techniques to identify simulated wounds and calculate potential suture entry and exit locations.
+
+The experimental pipeline was developed using Python and PyTorch in Google Colab.
+
+> **Important:** This project is an educational research prototype using synthetic wound images. It is not a clinically validated medical device and must not be used to guide real surgical procedures.
+
+---
+
+## 1. Project Overview
+
+Accurate wound identification and suture placement are important aspects of surgical procedures.
+
+This project investigates how Artificial Intelligence can support the analysis of wound-like structures and the geometric planning of suture locations.
+
+The proposed system consists of two main components:
+
+**1. Deep Learning-Based Wound Detection**
+
+Seven neural network architectures are trained and compared to classify image patches as:
+
+- Wound
+- Healthy skin
+
+**2. Automatic Suture Point Planning**
+
+The best-performing classification model is used to detect wound regions in synthetic images.
+
+Image processing algorithms then analyze the detected wound geometry and calculate pairs of proposed suture entry and exit points.
+
+The project demonstrates the combination of Deep Learning and classical Computer Vision techniques in a biomedical engineering application.
+
+---
+
+## 2. Project Objectives
+
+The main objectives are:
+
+- Generate synthetic wound images and corresponding segmentation masks.
+- Prepare a balanced dataset for wound classification.
+- Develop and train seven Deep Learning architectures.
+- Compare classification performance using standard evaluation metrics.
+- Automatically select the best-performing model.
+- Detect wound regions using sliding-window classification.
+- Generate binary wound segmentation masks.
+- Extract wound geometry using skeletonization.
+- Calculate proposed suture entry and exit points.
+- Visualize wound detection and suture planning results.
+
+---
+
+## 3. Technologies and Tools
+
+| Technology | Application |
+|---|---|
+| Python | Main programming language |
+| Google Colab | Model development and experimentation |
+| PyTorch | Deep Learning model implementation |
+| OpenCV | Image processing and wound detection |
+| NumPy | Numerical operations |
+| Pandas | Experimental results and model comparison |
+| Matplotlib | Data visualization |
+| Scikit-learn | Classification evaluation |
+| Scikit-image | Skeletonization and image processing |
+| CUDA | GPU acceleration when available |
+
+---
+
+## 4. Synthetic Dataset Generation
+
+The experimental dataset is generated programmatically using Python and OpenCV.
+
+Synthetic images simulate wound-like structures on artificial skin surfaces.
+
+Different wound geometries are generated, including:
+
+- Linear incisions
+- Curved incisions
+- V-shaped wounds
+- Y-shaped wounds
+
+To increase the difficulty of the classification task, the image generator introduces several visual variations:
+
+- Nonuniform illumination
+- Artificial skin texture
+- Image noise
+- Blurring
+- Variable wound contrast
+- Skin-like background colors
+- Artificial folds and visual distractors
+- JPEG compression artifacts
+
+Each generated image is associated with a binary ground-truth mask identifying the simulated wound regions.
+
+### Dataset Configuration
+
+| Parameter | Value |
+|---|---|
+| Original image resolution | 640 × 480 pixels |
+| Training images | 1,500 |
+| Validation images | 300 |
+| Test images | 400 |
+| Classification patch size | 32 × 32 pixels |
+| Classes | Wound / Healthy skin |
+| Label noise | 15% |
+| Random seed | 42 |
+
+The dataset is generated separately for training, validation, and testing.
+
+### Synthetic Dataset Examples
+
+![Synthetic wound dataset](images/synthetic_dataset.png)
+
+*Examples of synthetic wound images and their corresponding ground-truth segmentation masks.*
+
+---
+
+## 5. Data Preprocessing
+
+Before training, the generated images are processed to extract small image patches.
+
+Each patch has a resolution of 32 × 32 pixels.
+
+The classification task consists of distinguishing between two categories:
+
+**Class 0: Healthy Skin**
+
+Image patches that do not contain wound pixels.
+
+**Class 1: Wound**
+
+Image patches sampled around simulated wound regions.
+
+The preprocessing pipeline includes:
+
+1. Synthetic image generation.
+2. Ground-truth mask generation.
+3. Extraction of positive and negative patches.
+4. Conversion to PyTorch tensors.
+5. Pixel normalization.
+6. Preparation of training, validation, and test datasets.
+
+Data augmentation is applied during training using:
+
+- Horizontal flipping
+- Vertical flipping
+- Brightness variation
+
+A controlled amount of label noise is introduced to simulate annotation errors and make the classification task more challenging.
+
+---
+
+## 6. Deep Learning Architectures
+
+Seven Deep Learning architectures were implemented and compared.
+
+### 6.1 Convolutional Neural Network (CNN)
+
+The CNN architecture uses convolutional layers to extract spatial features from image patches.
+
+Its main components include:
+
+- Convolutional layers
+- Batch normalization
+- ReLU activation
+- Max pooling
+- Dropout
+- Fully connected classification layer
+
+The CNN serves as a baseline for evaluating more complex architectures.
+
+### 6.2 Long Short-Term Memory (LSTM)
+
+The LSTM model processes image patches as sequences.
+
+Each 32 × 32 RGB patch is represented as a sequence of image rows.
+
+The network learns relationships between different regions of the patch using recurrent connections.
+
+### 6.3 Bidirectional LSTM (BiLSTM)
+
+The BiLSTM extends the LSTM architecture by processing image sequences in both directions.
+
+This allows the network to capture contextual information from different parts of the input patch.
+
+### 6.4 Gated Recurrent Unit (GRU)
+
+The GRU architecture uses recurrent units to learn relationships between image rows.
+
+Compared with LSTM, GRU uses a simplified gating mechanism.
+
+### 6.5 Bidirectional GRU (BiGRU)
+
+The BiGRU combines forward and backward recurrent processing.
+
+It is designed to extract contextual information from both directions of the image-row sequence.
+
+### 6.6 Encoder-Decoder Network
+
+The Encoder-Decoder architecture combines feature extraction, reconstruction, and classification.
+
+**Encoder**
+
+Extracts compact representations of image patches using convolutional layers.
+
+**Latent Representation**
+
+Compresses the extracted information into a lower-dimensional feature vector.
+
+**Decoder**
+
+Reconstructs the input image from the latent representation.
+
+**Classification Head**
+
+Predicts whether the input patch represents a wound or healthy skin.
+
+The model is trained using a combination of classification loss and reconstruction loss.
+
+### 6.7 Transformer Network
+
+The Transformer architecture uses self-attention mechanisms to analyze relationships between image regions.
+
+The input image is divided into smaller patches and transformed into feature tokens.
+
+The network uses:
+
+- Patch embedding
+- Positional embeddings
+- Transformer encoder layers
+- Multi-head attention
+- Classification head
+
+This architecture investigates the potential of attention-based models for wound classification.
+
+---
+
+## 7. Model Training
+
+All seven architectures are trained using a common experimental framework.
+
+### Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Framework | PyTorch |
+| Optimizer | AdamW |
+| Initial learning rate | 0.001 |
+| Maximum epochs | 100 |
+| Early stopping patience | 12 |
+| Training batch size | 128 |
+| Validation batch size | 256 |
+| Classification loss | Cross-Entropy |
+| Weight decay | 0.01 |
+
+For the Encoder-Decoder architecture, an additional reconstruction loss is used.
+
+A learning-rate scheduler adjusts the learning rate according to validation performance.
+
+The best model state is retained based on validation F1-score.
+
+---
+
+## 8. Model Evaluation
+
+The seven architectures are evaluated using four classification metrics.
+
+### Accuracy
+
+Measures the proportion of correctly classified image patches.
+
+### Precision
+
+Measures the proportion of predicted wound patches that are correctly classified.
+
+### Recall
+
+Measures the proportion of actual wound patches successfully detected.
+
+### F1-Score
+
+Combines precision and recall into a single metric.
+
+The F1-score is used as the main criterion for comparing the models.
+
+### Model Comparison
+
+![Deep Learning model comparison](images/model_comparison.png)
+
+*Comparison of classification performance across the seven Deep Learning architectures.*
+
+### Training and Validation Curves
+
+![Training curves](images/training_curves.png)
+
+*Validation F1-score curves showing the learning behavior of the evaluated architectures.*
+
+The best-performing model is automatically selected according to its test F1-score, followed by recall and accuracy in the comparison script.
+
+---
+
+## 9. Experimental Results
+
+The project presentation reports the Encoder-Decoder architecture as the best-performing model.
+
+### Best Reported Classification Result
+
+| Metric | Result |
+|---|---|
+| Best architecture | Encoder-Decoder |
+| Accuracy | Approximately 83.1% |
+| Precision | Approximately 82.2% |
+| Recall | Approximately 84.2% |
+| F1-score | 83.2% |
+
+These results correspond to patch-level wound classification on synthetic data.
+
+They should not be interpreted as clinical wound-detection accuracy.
+
+The experimental results suggest that the Encoder-Decoder architecture can learn useful features for distinguishing simulated wound regions from healthy-skin regions.
+
+---
+
+## 10. Automatic Wound Detection
+
+After model comparison, the selected classifier is applied to complete synthetic wound images.
+
+The detection procedure consists of:
+
+1. Loading an input image.
+2. Extracting overlapping 32 × 32 patches.
+3. Predicting the wound probability for each patch.
+4. Reconstructing a spatial probability map.
+5. Applying a confidence threshold.
+6. Generating a binary wound mask.
+7. Removing small detected regions.
+
+### Detection Configuration
+
+| Parameter | Value |
+|---|---|
+| Sliding-window patch size | 32 × 32 pixels |
+| Stride | 8 pixels |
+| Default confidence threshold | 0.60 |
+| Minimum detected region | 250 pixels |
+
+The resulting binary mask represents the image regions classified as wounds.
+
+### Wound Detection Results
+
+![Wound detection](images/wound_detection.png)
+
+*Visualization of the original synthetic image, wound probability map, and detected wound regions.*
+
+---
+
+## 11. Automatic Suture Point Planning
+
+Once the wound regions have been detected, the system applies geometric image processing to calculate proposed suture locations.
+
+The algorithm does not directly predict suture coordinates using a neural network.
+
+Instead, it uses the geometry of the detected wound mask.
+
+### Step 1: Wound Segmentation
+
+The selected Deep Learning classifier generates a binary wound mask.
+
+### Step 2: Skeletonization
+
+The wound mask is converted into a thin representation of the detected wound structure.
+
+This skeleton approximates the central path of the wound.
+
+### Step 3: Branch Extraction
+
+The algorithm analyzes the skeleton and separates it into branches.
+
+This allows the processing of different wound geometries.
+
+### Step 4: Suture Point Distribution
+
+Candidate suture locations are distributed along each detected branch.
+
+The default spacing parameter is 28 pixels.
+
+### Step 5: Entry and Exit Point Calculation
+
+For each selected location:
+
+- The local wound direction is estimated.
+- A perpendicular direction is calculated.
+- Two points are positioned on opposite sides of the wound.
+- The coordinates of the entry and exit points are recorded.
+
+### Step 6: Visualization
+
+The resulting plan is displayed on the original image.
+
+The visualization uses:
+
+- Green: detected wound contours
+- Blue: proposed entry points
+- Red: proposed exit points
+- Yellow: connections between corresponding points
+
+### Suture Planning Results
+
+![Suture planning](images/suture_planning.png)
+
+*Automatic generation of proposed suture entry and exit points based on detected wound geometry.*
+
+**Note:** These points are geometric estimates in image coordinates, not validated surgical recommendations.
+
+---
+
+## 12. SutureAI Visualization Interface
+
+The project presentation includes a SutureAI web-interface demonstration for visualizing model predictions and suture planning results.
+
+The interface illustrates the following workflow:
+
+1. Upload a wound image.
+2. Select detection parameters.
+3. Run wound analysis.
+4. Display detected wound regions.
+5. Visualize the proposed suture points.
+6. Review the calculated coordinates.
+
+### SutureAI Dashboard
+
+![SutureAI dashboard](images/dashboard.png)
+
+*Dashboard presenting the selected model and classification performance metrics.*
+
+The interface demonstration also illustrates how wound analysis and suture planning could be integrated into a user-friendly application.
+
+---
+
+## 13. Final Experimental Results
+
+The complete pipeline combines Deep Learning classification with geometric wound analysis.
+
+### Processing Pipeline
+
+Input Synthetic Image
+→ Image Preprocessing
+→ Sliding-Window Classification
+→ Wound Probability Map
+→ Binary Wound Mask
+→ Skeletonization
+→ Branch Analysis
+→ Suture Point Calculation
+→ Annotated Output
+
+### Ground Truth vs Predicted Results
+
+![Final results](images/final_results.png)
+
+*Comparison between synthetic ground-truth wounds and automatically generated detection and suture-planning results.*
+
+The experimental visualizations show that the system can identify several simulated wound structures and generate proposed suture points.
+
+However, some false-positive regions and inaccurate wound boundaries remain.
+
+Further improvements are required to increase segmentation reliability.
+
+---
+
+## 14. Google Colab Implementation
+
+The experimental pipeline was developed and executed using Google Colab.
+
+The main implementation includes:
+
+- Synthetic dataset generation
+- Data preprocessing
+- Seven neural network architectures
+- Model training and evaluation
+- Model comparison
+- Best-model selection
+- Wound detection
+- Suture point calculation
+- Visualization of experimental results
+
+### Main Source Code
+
+`suture_realiste.py`
+
+### Generated Experimental Files
+
+The training script can generate:
+
+| File | Description |
+|---|---|
+| `comparaison_modeles.csv` | Model comparison results |
+| `meilleur_modele.pt` | Saved weights of the selected model |
+| `meilleur_modele.json` | Selected model metadata Google Colab.
+
+The exported Python script contains notebook-specific commands and may require adaptation before execution as a standalone Python program.
+
+---
+
+## 15. Project Limitations
+
+This project is an educational demonstration and has several limitations.
+
+### Synthetic Dataset
+
+The experiments use generated wound images rather than a clinically validated dataset.
+
+### Generalization
+
+Performance on synthetic wound images does not guarantee reliable detection on real wounds.
+
+### Classification vs Segmentation
+
+The Deep Learning models classify image patches.
+
+Full-image wound masks are reconstructed using sliding-window predictions and post-processing.
+
+### Geometric Suture Planning
+
+Suture coordinates are calculated from wound geometry using image processing.
+
+They do not account for:
+
+- Tissue properties
+- Wound depth
+- Anatomical structures
+- Tissue tension
+- Surgical safety constraints
+
+### Experimental Validation
+
+The proposed suture points have not been clinically validated.
+
+The system is intended for research, learning, and demonstration purposes only.
+
+---
+
+## 16. Future Improvements
+
+Potential improvements include:
+
+- Evaluation using realistic annotated wound datasets.
+- Development of pixel-level segmentation architectures such as U-Net.
+- Reduction of false-positive wound detections.
+- Improvement of wound-boundary localization.
+- Comparison of calculated suture points with annotated reference points.
+- Evaluation of model inference time.
+- Improvement of the visualization interface.
+- Development of a reproducible inference pipeline.
+- Integration with a simulated robotic suturing environment.
+
+---
+
+## 17. Project Authors
+
+**Biomedical Engineering Project**
+
+National Institute of Technologies and Sciences of Kef (INTeK)
+
+University of Jendouba, Tunisia
+
+**Developed by:**
+
+- Abir Ounifi
+- Ghofrane Soltani
+
+**Academic Supervisor:**
+
+Dr. Khawla Tbarki
+
+---
+
+## 18. Disclaimer
+
+SutureAI is an academic prototype developed for educational and research purposes.
+
+The generated suture plans are illustrative geometric outputs and must not be used for clinical diagnosis, treatment, or real surgical decision-making.
