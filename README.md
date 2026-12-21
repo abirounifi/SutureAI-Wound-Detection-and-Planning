@@ -514,3 +514,22 @@ analysis and geometric suture planning.
 **Note:** All experiments were performed on synthetic wound
 images. The proposed suture points are illustrative and have
 not been clinically validated.
+
+
+## Source Code and Implementation
+
+The complete project was developed using Python, PyTorch,
+and Google Colab.
+
+The notebook includes:
+- Synthetic wound dataset generation
+- Implementation of seven Deep Learning architectures
+- Model training and evaluation
+- Performance comparison
+- Automatic wound detection
+- Suture point planning
+- Visualization of experimental results
+
+### Google Colab Notebook
+
+[View the Complete Implementation](./SutureAI_Wound_Detection.ipynb)
