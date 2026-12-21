@@ -2,13 +2,13 @@
 
 ### Automated Wound Detection, Deep Learning Model Comparison, and Computer-Assisted Suture Point Planning
 
-SutureAI is a biomedical engineering project that explores the use of Deep Learning and Computer Vision for automatic wound detection and the generation of proposed suture points.
+SutureAI is a biomedical engineering project exploring the application of Deep Learning and Computer Vision to automatic wound detection and geometric suture point planning.
 
-The project combines the comparison of seven neural network architectures with image processing techniques to identify simulated wounds and calculate potential suture entry and exit locations.
+The project combines seven neural network architectures with image processing techniques to identify simulated wounds and calculate potential suture entry and exit locations.
 
-The experimental pipeline was developed using Python and PyTorch in Google Colab.
+The experimental pipeline was developed using Python, PyTorch, and Google Colab.
 
-> **Important:** This project is an educational research prototype using synthetic wound images. It is not a clinically validated medical device and must not be used to guide real surgical procedures.
+> **Disclaimer:** This is an educational research prototype using synthetic wound images. It is not a clinically validated medical device and must not be used to guide real surgical procedures.
 
 ---
 
@@ -16,24 +16,24 @@ The experimental pipeline was developed using Python and PyTorch in Google Colab
 
 Accurate wound identification and suture placement are important aspects of surgical procedures.
 
-This project investigates how Artificial Intelligence can support the analysis of wound-like structures and the geometric planning of suture locations.
+This project investigates how Artificial Intelligence can support wound analysis and geometric suture planning.
 
 The proposed system consists of two main components:
 
-**1. Deep Learning-Based Wound Detection**
+### Deep Learning-Based Wound Detection
 
-Seven neural network architectures are trained and compared to classify image patches as:
+Seven neural network architectures are trained and compared to classify image patches into two categories:
 
 - Wound
 - Healthy skin
 
-**2. Automatic Suture Point Planning**
+### Automatic Suture Point Planning
 
-The best-performing classification model is used to detect wound regions in synthetic images.
+The selected classification model is applied to complete synthetic images to identify potential wound regions.
 
-Image processing algorithms then analyze the detected wound geometry and calculate pairs of proposed suture entry and exit points.
+Image processing algorithms then analyze the detected wound geometry and calculate proposed suture entry and exit points.
 
-The project demonstrates the combination of Deep Learning and classical Computer Vision techniques in a biomedical engineering application.
+The project demonstrates how Deep Learning and classical Computer Vision can be combined in a biomedical engineering application.
 
 ---
 
@@ -114,9 +114,9 @@ The dataset is generated separately for training, validation, and testing.
 
 ### Synthetic Dataset Examples
 
-![Synthetic wound dataset](images/synthetic_dataset.png)
+![Synthetic Wound Dataset](./synthetic_dataset.png)
 
-*Examples of synthetic wound images and their corresponding ground-truth segmentation masks.*
+*Figure 1. Examples of synthetic wound images and their corresponding ground-truth segmentation masks.*
 
 ---
 
@@ -126,13 +126,13 @@ Before training, the generated images are processed to extract small image patch
 
 Each patch has a resolution of 32 × 32 pixels.
 
-The classification task consists of distinguishing between two categories:
+The classification task consists of distinguishing between two categories.
 
-**Class 0: Healthy Skin**
+### Class 0: Healthy Skin
 
 Image patches that do not contain wound pixels.
 
-**Class 1: Wound**
+### Class 1: Wound
 
 Image patches sampled around simulated wound regions.
 
@@ -290,39 +290,52 @@ The F1-score is used as the main criterion for comparing the models.
 
 ### Model Comparison
 
-![Deep Learning model comparison](images/model_comparison.png)
+![Deep Learning Model Comparison](./model_comparison.png)
 
-*Comparison of classification performance across the seven Deep Learning architectures.*
+*Figure 2. Comparison of classification performance across the seven Deep Learning architectures.*
 
 ### Training and Validation Curves
 
-![Training curves](images/training_curves.png)
+![Training and Validation Curves](./training_curves.png)
 
-*Validation F1-score curves showing the learning behavior of the evaluated architectures.*
+*Figure 3. Model performance comparison and validation F1-score evolution during training.*
 
-The best-performing model is automatically selected according to its test F1-score, followed by recall and accuracy in the comparison script.
+The best-performing model is selected according to its test F1-score, followed by recall and accuracy.
 
 ---
 
 ## 9. Experimental Results
 
-The project presentation reports the Encoder-Decoder architecture as the best-performing model.
+The Encoder-Decoder architecture achieved the highest F1-score among the seven evaluated models.
 
-### Best Reported Classification Result
+### Best Classification Results
 
 | Metric | Result |
 |---|---|
 | Best architecture | Encoder-Decoder |
-| Accuracy | Approximately 83.1% |
-| Precision | Approximately 82.2% |
-| Recall | Approximately 84.2% |
-| F1-score | 83.2% |
+| Accuracy | 82.99% |
+| Precision | 82.13% |
+| Recall | 84.10% |
+| F1-score | 83.10% |
 
 These results correspond to patch-level wound classification on synthetic data.
 
 They should not be interpreted as clinical wound-detection accuracy.
 
-The experimental results suggest that the Encoder-Decoder architecture can learn useful features for distinguishing simulated wound regions from healthy-skin regions.
+### Confusion Matrix
+
+The confusion matrix provides a detailed representation of the classification results obtained using the Encoder-Decoder model.
+
+![Encoder-Decoder Confusion Matrix](./confusion_matrix.png)
+
+*Figure 4. Confusion matrix of the best-performing Encoder-Decoder model.*
+
+The model correctly classified:
+
+- 3,292 healthy-skin patches.
+- 3,347 wound patches.
+
+The results demonstrate the model's ability to distinguish between simulated wound regions and healthy-skin regions.
 
 ---
 
@@ -351,17 +364,15 @@ The detection procedure consists of:
 
 The resulting binary mask represents the image regions classified as wounds.
 
-### Wound Detection Results
+### Wound Detection and Dashboard Results
 
-![Wound detection](images/wound_detection.png)
-
-*Visualization of the original synthetic image, wound probability map, and detected wound regions.*
+![SutureAI Wound Detection Resultsprovides a visual representation of the wound analysis results.
 
 ---
 
 ## 11. Automatic Suture Point Planning
 
-Once the wound regions have been detected, the system applies geometric image processing to calculate proposed suture locations.
+Once wound regions have been detected, the system applies geometric image processing to calculate proposed suture locations.
 
 The algorithm does not directly predict suture coordinates using a neural network.
 
@@ -411,9 +422,11 @@ The visualization uses:
 
 ### Suture Planning Results
 
-![Suture planning](images/suture_planning.png)
+./suture_planning.png
 
-*Automatic generation of proposed suture entry and exit points based on detected wound geometry.*
+*Figure 6. Comparison between ground-truth wound regions and predicted wounds with automatically generated suture entry and exit points.*
+
+The results illustrate the system's ability to identify simulated wounds and generate geometric suture plans.
 
 **Note:** These points are geometric estimates in image coordinates, not validated surgical recommendations.
 
@@ -421,7 +434,7 @@ The visualization uses:
 
 ## 12. SutureAI Visualization Interface
 
-The project presentation includes a SutureAI web-interface demonstration for visualizing model predictions and suture planning results.
+The project includes a SutureAI web-interface demonstration for visualizing model predictions and suture planning results.
 
 The interface illustrates the following workflow:
 
@@ -434,11 +447,11 @@ The interface illustrates the following workflow:
 
 ### SutureAI Dashboard
 
-![SutureAI dashboard](images/dashboard.png)
+./dashboard.jpeg
 
-*Dashboard presenting the selected model and classification performance metrics.*
+*Figure 7. SutureAI dashboard presenting the selected Encoder-Decoder model, classification metrics, and comparison of the seven Deep Learning architectures.*
 
-The interface demonstration also illustrates how wound analysis and suture planning could be integrated into a user-friendly application.
+The interface provides a visual representation of the model evaluation results.
 
 ---
 
@@ -448,21 +461,21 @@ The complete pipeline combines Deep Learning classification with geometric wound
 
 ### Processing Pipeline
 
-Input Synthetic Image
-→ Image Preprocessing
-→ Sliding-Window Classification
-→ Wound Probability Map
-→ Binary Wound Mask
-→ Skeletonization
-→ Branch Analysis
-→ Suture Point Calculation
-→ Annotated Output
+1. Input synthetic wound image
+2. Image preprocessing
+3. Sliding-window classification
+4. Wound probability map generation
+5. Binary wound mask generation
+6. Skeletonization
+7. Branch analysis
+8. Suture point calculation
+9. Annotated output visualization
 
 ### Ground Truth vs Predicted Results
 
-![Final results](images/final_results.png)
+./suture_planning.png
 
-*Comparison between synthetic ground-truth wounds and automatically generated detection and suture-planning results.*
+*Figure 8. Comparison between synthetic ground-truth wound regions and automatically generated detection and suture-planning results.*
 
 The experimental visualizations show that the system can identify several simulated wound structures and generate proposed suture points.
 
@@ -500,9 +513,13 @@ The training script can generate:
 |---|---|
 | `comparaison_modeles.csv` | Model comparison results |
 | `meilleur_modele.pt` | Saved weights of the selected model |
-| `meilleur_modele.json` | Selected model metadata Google Colab.
+| `meilleur_modele.json` | Selected model metadata |
 
-The exported Python script contains notebook-specific commands and may require adaptation before execution as a standalone Python program.
+### Running the Project
+
+The original code was developed in Google Colab.
+
+The exported Python script may require adaptation before execution as a standalone Python program.
 
 ---
 
