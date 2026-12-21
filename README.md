@@ -498,6 +498,7 @@ improvements are necessary to achieve more accurate wound
 segmentation.
 
 ![Final wound detection and suture planning results](./wound_detection.png)
+*Figure 9. Final results displayed in the SutureAI web interface, showing detected wound contours, automatically generated suture entry and exit points, and their corresponding pixel coordinates.*
 
 ### Visualization Details
 
