@@ -457,147 +457,57 @@ The interface provides a visual representation of the model evaluation results.
 
 ## 13. Final Experimental Results
 
-The complete pipeline combines Deep Learning classification with geometric wound analysis.
+The complete SutureAI pipeline combines Deep Learning-based
+wound detection with automatic geometric suture point planning.
 
-### Processing Pipeline
+### Ground Truth vs Predicted Wounds
 
-1. Input synthetic wound image
-2. Image preprocessing
-3. Sliding-window classification
-4. Wound probability map generation
-5. Binary wound mask generation
-6. Skeletonization
-7. Branch analysis
-8. Suture point calculation
-9. Annotated output visualization
+The following figure presents the experimental results obtained
+using the Encoder-Decoder architecture on four synthetic wound images.
 
-### Ground Truth vs Predicted Results
+![Ground Truth vs Predicted Wounds and Suture Planning](./suture_planning.png)
 
-./suture_planning.png
+*Figure 8. Comparison between ground-truth wound regions
+(top row) and predicted wound regions with automatically
+generated suture points (bottom row).*
 
-*Figure 8. Comparison between synthetic ground-truth wound regions and automatically generated detection and suture-planning results.*
+### Quantitative Results
 
-The experimental visualizations show that the system can identify several simulated wound structures and generate proposed suture points.
+| Test Image | IoU Score | Proposed Suture Points |
+|------------|-----------|------------------------|
+| Image 1 | 0.51 | 24 |
+| Image 2 | 0.45 | 34 |
+| Image 3 | 0.38 | 31 |
+| Image 4 | 0.50 | 20 |
+| **Average** | **0.46** | **27.25** |
 
-However, some false-positive regions and inaccurate wound boundaries remain.
+### Results Interpretation
 
-Further improvements are required to increase segmentation reliability.
+The experimental results demonstrate that the proposed system
+can identify several simulated wound structures and generate
+corresponding suture entry and exit points.
 
----
+The Encoder-Decoder model successfully detects several
+wound regions, including linear, curved, and branching structures.
 
-## 14. Google Colab Implementation
+However, some false-positive detections and inaccurate wound
+boundaries remain visible.
 
-The experimental pipeline was developed and executed using Google Colab.
+The IoU scores range from 0.38 to 0.51, indicating that further
+improvements are necessary to achieve more accurate wound
+segmentation.
 
-The main implementation includes:
+### Visualization Details
 
-- Synthetic dataset generation
-- Data preprocessing
-- Seven neural network architectures
-- Model training and evaluation
-- Model comparison
-- Best-model selection
-- Wound detection
-- Suture point calculation
-- Visualization of experimental results
+- 🟢 **Green:** Detected wound contours
+- 🔵 **Blue:** Proposed suture entry points
+- 🔴 **Red:** Proposed suture exit points
+- 🟡 **Yellow:** Connections between entry and exit points
 
-### Main Source Code
+These results demonstrate the feasibility of combining
+Deep Learning and Computer Vision for automated wound
+analysis and geometric suture planning.
 
-`suture_realiste.py`
-
-### Generated Experimental Files
-
-The training script can generate:
-
-| File | Description |
-|---|---|
-| `comparaison_modeles.csv` | Model comparison results |
-| `meilleur_modele.pt` | Saved weights of the selected model |
-| `meilleur_modele.json` | Selected model metadata |
-
-### Running the Project
-
-The original code was developed in Google Colab.
-
-The exported Python script may require adaptation before execution as a standalone Python program.
-
----
-
-## 15. Project Limitations
-
-This project is an educational demonstration and has several limitations.
-
-### Synthetic Dataset
-
-The experiments use generated wound images rather than a clinically validated dataset.
-
-### Generalization
-
-Performance on synthetic wound images does not guarantee reliable detection on real wounds.
-
-### Classification vs Segmentation
-
-The Deep Learning models classify image patches.
-
-Full-image wound masks are reconstructed using sliding-window predictions and post-processing.
-
-### Geometric Suture Planning
-
-Suture coordinates are calculated from wound geometry using image processing.
-
-They do not account for:
-
-- Tissue properties
-- Wound depth
-- Anatomical structures
-- Tissue tension
-- Surgical safety constraints
-
-### Experimental Validation
-
-The proposed suture points have not been clinically validated.
-
-The system is intended for research, learning, and demonstration purposes only.
-
----
-
-## 16. Future Improvements
-
-Potential improvements include:
-
-- Evaluation using realistic annotated wound datasets.
-- Development of pixel-level segmentation architectures such as U-Net.
-- Reduction of false-positive wound detections.
-- Improvement of wound-boundary localization.
-- Comparison of calculated suture points with annotated reference points.
-- Evaluation of model inference time.
-- Improvement of the visualization interface.
-- Development of a reproducible inference pipeline.
-- Integration with a simulated robotic suturing environment.
-
----
-
-## 17. Project Authors
-
-**Biomedical Engineering Project**
-
-National Institute of Technologies and Sciences of Kef (INTeK)
-
-University of Jendouba, Tunisia
-
-**Developed by:**
-
-- Abir Ounifi
-- Ghofrane Soltani
-
-**Academic Supervisor:**
-
-Dr. Khawla Tbarki
-
----
-
-## 18. Disclaimer
-
-SutureAI is an academic prototype developed for educational and research purposes.
-
-The generated suture plans are illustrative geometric outputs and must not be used for clinical diagnosis, treatment, or real surgical decision-making.
+**Note:** All experiments were performed on synthetic wound
+images. The proposed suture points are illustrative and have
+not been clinically validated.
