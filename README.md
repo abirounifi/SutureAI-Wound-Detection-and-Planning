@@ -497,6 +497,8 @@ The IoU scores range from 0.38 to 0.51, indicating that further
 improvements are necessary to achieve more accurate wound
 segmentation.
 
+![Final wound detection and suture planning results](./wound_detection.png)
+
 ### Visualization Details
 
 - 🟢 **Green:** Detected wound contours
