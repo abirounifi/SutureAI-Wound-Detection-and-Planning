@@ -119,7 +119,41 @@ The dataset is generated separately for training, validation, and testing.
 *Figure 1. Examples of synthetic wound images and their corresponding ground-truth segmentation masks.*
 
 ---
+### SutureBot2: Robotic Suturing Dataset
 
+SutureBot2 is a publicly available robotic suturing dataset
+designed to support research in autonomous wound closure
+and robot-assisted surgical procedures.
+
+The dataset provides:
+
+- 20 hours of robotic wound closure demonstrations.
+- 853 annotated wound images with segmentation masks.
+- 7 hours of annotated needle insertion and exit points.
+- Surgical video recordings acquired using the da Vinci Research Kit.
+- Demonstrations performed on ex vivo biological tissue.
+
+**Dataset:** [SutureBot2 on Hugging Face](https://huggingface.co/datasets/jhaworth/SutureBot2)
+
+**License:** CC BY 4.0
+
+### Relevance to SutureAI
+
+SutureBot2 is particularly relevant to the long-term objective
+of integrating the SutureAI vision and planning system into
+a robotic prototype capable of performing automated suturing.
+
+Its wound annotations and insertion/exit point labels provide
+a potential foundation for future model training, validation,
+and robotic suturing research.
+
+### Current Implementation
+
+The experiments presented in this repository use synthetically
+generated wound images for training and evaluation.
+
+SutureBot2 is identified as a relevant external dataset for
+future experimentation and robotic integration.
 ## 5. Data Preprocessing
 
 Before training, the generated images are processed to extract small image patches.
